@@ -1,4 +1,4 @@
-# Detect Outliers
+# Detect Outliers (ctmm)
 
 MoveApps
 
@@ -10,17 +10,17 @@ GitHub repository: https://github.com/movestore/ctmm_outlier
 
 ## Description
 This App removes relocations that are likely outliers based on a user-selected
-maximum speed or distance. Based on the `outlie()` function of the ctmm
-package.
+maximum speed or distance.
 
 ## Documentation
-This Shiny App uses `ctmm::outlie()` to calculate the distance from the
+This interactive App calculates the distance from the
 animal's median location and the minimum speed needed to explain the
 relocation's displacement as straight-line motion, accounting for telemetry
 error.
 
-The App shows ctmm's outlier plot and a histogram of values for either
-distance or speed. A row of ticks below the histogram marks individual values,
+The App shows a plot with error-informed distance vs speed that helps to identify outliers.
+The histogram of values for either distance or speed helps to 
+determine the cutoff value. A row of ticks below the histogram marks individual values,
 making isolated values easier to identify. Hover over a tick to see its value.
 
 Enter a maximum value for either speed or distance to remove relocations above
@@ -40,8 +40,7 @@ filter for speed and the second to filter for distance.
 This App was developed for any taxonomic group.
 
 #### Required data properties
-The App should work for any kind of location data that can be converted to a
-`ctmm` `telemetry` object.
+The App works for any kind of location data.
 
 ### Input type
 `ctmm::telemetry.list`
