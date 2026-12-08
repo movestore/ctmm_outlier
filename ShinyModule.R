@@ -108,9 +108,13 @@ shinyModule <- function(input, output, session, data){ ## The parameter "data" i
 
   # Raw outliers; not affected by recursion. Sets the default cutoffs, so they
   # stay anchored to the actual data max.
+  # Cached per input data: every opening of the UI starts a new session, which
+  # would otherwise compute the outliers of the run again. The cache lives in
+  # the R process, so a new run starts empty.
   outl_raw <- reactive({
     lapply(data, \(x) outlie(x, plot = FALSE))
-  })
+  }) |>
+    bindCache(data)
 
   # Largest value of each variable in the data
   var_max <- reactive({
@@ -309,7 +313,9 @@ shinyModule <- function(input, output, session, data){ ## The parameter "data" i
     # can change as points are filtered.
     par(mar = c(4.5, 4.5, 1, 1))
     plot(filtered_outl(), units = FALSE)
-  })
+  }) |>
+    # drawing takes as long as computing the outliers; shiny adds the plot size
+    bindCache(data, applied())
 
   reactive_data <- reactive({
     var <- req(applied())$var
