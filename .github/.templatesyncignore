@@ -7,3 +7,5 @@ appspec.json
 data/auxiliary/
 tests/testthat/test_ShinyModule.R
 data/raw/
+# workflow files cannot be pushed by the sync, so they are updated by hand
+.github/workflows/
