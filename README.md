@@ -113,3 +113,4 @@ The `ctmm` package is described in Calabrese, J. M., Fleming, C. H., &
 Gurarie, E. (2016). ctmm: An R package for analyzing animal relocation data as
 a continuous-time stochastic process. *Methods in Ecology and Evolution*,
 7(9), 1124–1132. https://doi.org/10.1111/2041-210X.12559
+
